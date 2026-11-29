@@ -11,3 +11,8 @@ Python painters used for the sprite sample sheets. Nothing here is loaded by the
 - `old.js`: exports current sprites as raw PNGs. `bosses.py`, `foes.py`: earlier redraws the owner rejected (kept for reference).
 
 Needs Pillow and numpy. Outputs are written to the working directory.
+
+`hi2.js` (the direction the owner asked for on bosses and foes: "their current designs are good, i just want their detail and stances to be
+looking better"): paints a monster from its own `MART` drawing on a grid twice as fine, with `bsh` shading at that grid too (option A), and
+holds a reworked Cinderking (`__ck2`: new stance and added detail in the game's own primitives, option B). The owner rejected the from-scratch
+redraws in `bosses.py` and `boss3.py`.
