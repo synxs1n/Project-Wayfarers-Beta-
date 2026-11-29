@@ -39,7 +39,7 @@ function c13Hash(s){return (hashS(String(s))%1000)/1000;}
 // ---------- 1. the outline rule ----------
 // kinds of the doubled key grid: 1 body, 2 eye, 3 hair, 4 cloth that sways, 5 skin
 const C13_HAIR={H:1,T:1,h:1,l:1},C13_EYE={E:1,1:1,2:1,3:1,9:1},C13_CLOTH={Y:1,z:1,Q:1,U:1,u:1},C13_SKIN={S:1,e:1,4:1};
-function c13Mask(g,pal,opt){const W0=g.w,H0=g.h,W=W0*2,H=H0*2,KC=epx(g.a,W0,H0);if(opt&&opt.detail)opt.detail(KC,W,H);
+function c13Mask(g,pal,opt){const W0=g.w,H0=g.h,k1=!!(opt&&opt.k1)/* v0.22.63: a grid already at the final density (paintHD opt.k1) */,W=k1?W0:W0*2,H=k1?H0:H0*2,KC=k1?g.a:epx(g.a,W0,H0);if(opt&&opt.detail)opt.detail(KC,W,H);
   const M=new Uint8Array(W*H),hero=!!(opt&&opt.hero);let top=H,bot=-1,eyeT=H,eyeB=-1;
   for(let i=0;i<W*H;i++){const c=KC[i];if(!c||!pal[c])continue;let k=1;
     if(C13_EYE[c])k=2;else if(hero&&C13_HAIR[c])k=3;else if(hero&&C13_CLOTH[c])k=4;else if(hero&&C13_SKIN[c])k=5;

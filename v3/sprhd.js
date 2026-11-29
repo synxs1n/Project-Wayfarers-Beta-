@@ -54,7 +54,7 @@ function hdKey(col,m){const key=col+m;if(HDK[key])return HDK[key];const R=hdRamp
     olL:R[5].map((v,j)=>v*(1-lit)+OUT[j]*lit),olD:R[5].map((v,j)=>v*(1-dk)+OUT[j]*dk),ol2:R[5].map((v,j)=>v*.25+OUT[j]*.75)};}
 // Paint a key grid at SPR.k (2) times the detail. opt: flat, noAO, rim (outline colour), glow, hero (material names), detail(K,W,H) hook.
 function paintHD(g,pal,opt){
-  opt=opt||{};const W0=g.w,H0=g.h,W=W0*2,H=H0*2,KC=epx(g.a,W0,H0);
+  opt=opt||{};const W0=g.w,H0=g.h,k1=!!opt.k1/* v0.22.63 (mon63.js): the grid is already at the final density, no Scale2x */,W=k1?W0:W0*2,H=k1?H0:H0*2,KC=k1?g.a:epx(g.a,W0,H0);
   if(opt.detail)opt.detail(KC,W,H);
   const flat=opt.flat||'',noAO=opt.noAO||'',mats=hdMats(pal,opt.hero),N=W*H;
   // keys become small numbers with everything a pixel needs looked up once per key
@@ -115,7 +115,7 @@ function paintHD(g,pal,opt){
   // catchlights: the top left pixel of every flat eye blob of three or more pixels
   if(!opt.hero&&ids.E){const e=ids.E,cl=hx(tint(pal.E,.72));for(let i=W+1;i<N-W-1;i++){if(K[i]!==e||!T[e].flat)continue;
     if(K[i-W]===e||K[i-1]===e)continue;if(K[i+1]===e&&K[i+W]===e)put(i,cl);}}
-  const cv=mkCv(W,H);cv.getContext('2d').putImageData(id,0,0);return sprHD(cv,2);
+  const cv=mkCv(W,H);cv.getContext('2d').putImageData(id,0,0);return sprHD(cv,k1?1:2);
 }
 paintHD=HOOK.def('paintHD',paintHD);// v0.19.7: chars13.js applies the one outline rule and keeps the key grid kinds on the result
 // ----- heroes -----
