@@ -19,4 +19,8 @@ What the owner asked for, in their words, and where each part stands.
 - Approved as mock-ups ("heroes and walkers looks good, green light that"; side heads fixed after "some of the side profile faces/heads of the
   characters look weird"): tools/sprproto/heroes.py, knights.py, front.py. Rules the owner set: keep the current proportions; each wayfarer an
   individual, not a recolour of their class ("the knights look too alike"); the element must be obvious on the character.
-- **Not built.** The game needs every hat, hair, weapon, shield, cape, pose and walk frame for 88 wayfarers drawn in the new style.
+- **Being built.** `v3/hero65.js` (not in the build list yet) is the mock-ups' part painter in JS (`Fig65`: poly, ell, limb, rect, render),
+  checked in the game page. Tried and ruled out: running the old rig at a finer scale (`rigScale(2)`: its helpers index the grid directly and
+  break above 1x), so the rig is new code. Next: the rig from a wayfarer's look (body and class stance, then each hat, hair, weapon, shield,
+  cape), Knights first; then poses, walkers and walk frames; then the switch in heroCanvas / walkerCanvas. The owner has asked for this
+  several times and does not want to be asked again whether to start.
