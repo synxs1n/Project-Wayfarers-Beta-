@@ -41,14 +41,19 @@ const GAME=`(function(){
     bsh(g,[['e',10,21,10.4,8.2],['k',5,16,1.5,6,5.6],['k',12,14,9.5,3,5.4],['k',16,15,19,7,4]],fe);bsh(g,[['e',50,17,9.8,7.8],['k',55,12,58,3,5.4],['k',48,11,50,2,5.2],['k',44,12,42,5,4]],fe);
     g.px([[6,20],[10,24],[14,22],[46,19],[50,21],[54,17]],'h');g.line(2,22,18,24,'f');g.line(42,19,58,18,'f');
     // the left arm brought up: a clenched fist of slag, cracks lit from inside
-    bsh(g,[['t',[[8,27],[3,34],[7,41]],6,5.2],['e',10,43,7.4,6.4]],sl);
-    g.path([[5,41],[9,43.5],[7,47]],'x');g.path([[11,40],[13,44]],'x');g.px([[4,45],[14,46],[9,48.5]],'y');
+    bsh(g,[['t',[[8,27],[3,34],[7,40]],6,5.4]],sl);
+    bsh(g,[['p',[[3.5,38.5],[15.5,37.5],[17.5,42.5],[16.5,46],[4.5,47],[3,43.5]]]],sl);                         // back of the fist
+    for(let i=0;i<4;i++)bsh(g,[['r',4.2+i*3.2,45.2-i*.2,2.9,4.2],['e',5.65+i*3.2,49.2-i*.2,1.45,1.3]],sl);       // four curled fingers, knuckle to tip
+    bsh(g,[['t',[[16.5,40],[14,43.2],[9.5,43.8]],1.9,1.5]],sl);                                                // the thumb across them
+    g.path([[5,40],[8.5,41.5],[7.5,43]],'x');g.path([[11,39],[12.5,41.5]],'x');g.px([[6,41],[12,40]],'y');
     [[5,38.5],[8.5,37.5],[12,37.5],[15,39]].forEach(p=>bsh(g,[['k',p[0],p[1]+1.5,p[0]-.5,p[1]-1.5,2.4]],fe));  // knuckle studs
     // the right arm raised higher, the maul tipped forward ready to fall
-    bsh(g,[['t',[[51,20],[57,15],[55,8]],5,4.6],['e',55,8,4.8,4.6]],sl);
+    bsh(g,[['t',[[51,20],[57,15],[55.5,9]],5,4.4]],sl);
     bsh(g,[['p',[[52.5,33],[56.5,32.5],[53,2],[49,2.5]]]],fe);
     bsh(g,[['p',[[39,2],[57.5,.5],[59,11],[41,13]]]],fe);g.line(40.5,7.5,58,6,'x');g.line(41.5,12,59,10.5,'f');g.px([[44,3],[49,2.5],[54,2]],'h');g.px([[45,8.5],[50,8],[55,7.5]],'h');
     g.path([[43,2],[45,5]],'x');g.path([[56,1],[55,4]],'x');
+    bsh(g,[['e',54.6,8.6,4.4,3.6]],sl);for(let i=0;i<4;i++)bsh(g,[['e',52.6-i*.12,13.6+i*2.2,3.1,1.25]],sl);   // the hand closed round the haft, four fingers
+    g.px([[51,14.6],[51,16.8],[51,19]],'d');
     // the head: lowered between the shoulders, a helm with slanted ember eyes, a grille of teeth, a taller crown
     bsh(g,[['p',[[22.5,8],[36.5,7],[37.5,15.5],[34,21],[26,21],[22,16]]]],fe);
     g.poly([[24.5,10],[35.5,9.5],[35.5,13],[24.5,13]],'K');g.poly([[25.5,10.2],[29,11.4],[29,12.8],[25.5,12.2]],B?'y':'x');g.poly([[34.5,10],[31,11.4],[31,12.8],[34.5,12.2]],B?'y':'x');
@@ -58,11 +63,66 @@ const GAME=`(function(){
     // embers
     g.px(B?[[4,12],[57,42],[2,36],[44,52],[20,4]]:[[3,14],[58,44],[1,38],[46,50],[19,6]],'x');g.px([[1,30],[59,30]],'y');
     return {pal:Object.assign({},bT4(sl,'#5a4640',{cool:'#2a1020'}),bT4(fe,'#7a8094'),{x:'#ff7a1e',y:'#ffd860',W:'#fff4c8',K:'#0e0608',D:'#1a0e0c'}),flat:'xyWK',glow:'#ff7a2a',rim:'#1a0a08'};};
+  window.__tw2=function(g,f){const F=mfr(f),B=F.b?1:0,sw=B?1:0;const bk='abcd',lf='efgh',th='ijkl';
+    g.ell(30,57.5,26,2.4,'D');
+    // root legs: a stride, the near root stepping forward, toes gripping the ground
+    bsh(g,[['t',[[22,36],[17,45],[12,54]],6.5,5.4],['t',[[14,52],[7,55],[1,57.5]],2.6,.9],['t',[[12,54],[8,57.5]],2,.9],['t',[[15,55],[22,57.5]],2,.9]],bk);
+    bsh(g,[['t',[[38,36],[43,46],[47,54]],6.5,5.4],['t',[[45,52],[53,55],[59,57.5]],2.6,.9],['t',[[47,54],[51,57.5]],2,.9],['t',[[44,55],[37,57.5]],2,.9]],bk);
+    [[18,40,15,50],[42,40,45,50]].forEach(q=>g.line(q[0],q[1],q[2],q[3],'c'));g.px([[16,44.5],[44.5,45]],'d');
+    // trunk: a broad hunched mass leaning in
+    bsh(g,[['p',[[9,21],[15,12],[43,11.5],[50,19],[46,34],[40,44],[20,44],[13,34]]],['e',29.5,30,16,13]],bk,{cap:14});
+    [[17,22,15.5,40],[22.5,16,20.5,42],[36.5,15.5,38.5,42],[41.5,21,43.5,38]].forEach(q=>g.line(q[0],q[1],q[2],q[3],'c'));
+    [[25.5,24,21.5,34],[33.5,22,35.5,32],[29.5,35,28.5,42],[13.5,30,15.5,36],[45.5,28,44.5,34],[19,26,18,31],[40,25,41,30]].forEach(q=>g.line(q[0],q[1],q[2],q[3],'d'));
+    g.ell(20.5,37,2.4,3.4,'d');g.ell(20.5,37,1.4,2.2,'K');g.ell(39.5,36,2,3,'d');g.ell(39.5,36,1,2,'K');g.ell(20,36.2,.6,.6,'c');
+    // moss and small leaves over the shoulders
+    bsh(g,[['e',19.5,15,9,4],['e',37.5,14,8,3.4],['e',12.5,22,4,3],['e',46.5,21,4,3]],lf);
+    g.px([[11.5,24],[12.5,26],[46.5,23.5],[45.5,25.5],[23.5,19],[33.5,18],[15,13.5],[41,12.5],[27,16.5]],'g');
+    // glowing sap: a crack down the chest into a heart knot
+    g.path([[29.5,24],[27.5,28],[30.5,32],[28.5,37]],'x',1);g.path([[29.5,24],[32.5,27]],'x');g.path([[27.5,28],[23.5,30]],'x');g.path([[30.5,36],[33,39.5]],'x');
+    g.ell(29.5,33,4,4,'c');g.ell(29.5,33,3,3,'x');g.ell(29.5,33,1.8,1.8,'y');g.ell(28.9,32.4,.7,.7,'W');
+    g.px([[28.5,39],[28.5,41],[21.5,40],[39.5,38],[33.5,41]],'x');
+    // the near arm reaches out and down: an open hand of three root fingers, thorn tipped
+    bsh(g,[['t',[[13,19],[5.5,27],[4,36],[7,42]],5.6,4.4]],bk);g.line(7,24,4.5,35,'c');g.line(6.5,37,7,41,'d');
+    bsh(g,[['p',[[3,40],[11,39.5],[13,44],[11,48],[4,48],[2,44]]]],bk);                                         // palm
+    [[[3.5,46],[1.5,50],[2.5,54]],[[7,47.5],[6.5,52],[8.5,55.5]],[[11,46.5],[13,50.5],[12.5,54.5]]].forEach(P=>{bsh(g,[['t',P,1.9,1.1]],bk);const e=P[2];bsh(g,[['k',e[0],e[1],e[0]+(e[0]<6?.8:e[0]>10?-.4:.9),e[1]+3,2]],th);});
+    bsh(g,[['t',[[12.5,42],[15.5,43],[16.5,46]],1.7,1]],bk);bsh(g,[['k',16.5,46,17,48.6,1.8]],th);              // thumb
+    [[2.5,41.5,-.5,38.5],[9,39.6,10.5,36]].forEach(q=>bsh(g,[['k',q[0],q[1],q[2],q[3],2.6]],th));g.px([[5,43],[8.5,44.5]],'d');
+    // the far arm lifted high: a knotted club of root, set with thorns
+    bsh(g,[['t',[[46.5,18],[54.5,22],[57,14.5],[54.5,9]],5.5,4.6]],bk);g.line(53.5,21.5,56,15,'c');
+    bsh(g,[['e',53.5,7.5,6.4,5.6]],bk);bsh(g,[['e',57.2,11.6,2.9,2.6]],bk);bsh(g,[['e',49.6,5.4,2.6,2.4]],bk);
+    g.path([[50,8.5],[53,6],[56.5,7]],'c');g.path([[51.5,10.5],[55,10]],'d');g.ell(53.4,7.6,1.1,1.3,'K');
+    [[50.5,3.6,47,.6],[54.5,2.4,55.5,-.6],[58.5,5.5,60,2.5],[59.4,10.5,60,13.5],[48,8,44.6,7]].forEach(q=>bsh(g,[['k',q[0],q[1],q[2],q[3],2.8]],th));
+    // shoulder thorns
+    bsh(g,[['k',16.5,15,9.5,5,5]],th);bsh(g,[['k',23.5,12,19.5,3,4.5]],th);bsh(g,[['k',35.5,12,39.5,3,4.5]],th);bsh(g,[['k',42.5,14.5,48.5,7.5,4.5]],th);
+    // head: a low scowling bark mask, heavy brow, slanted ember eyes, a maw of thorn teeth
+    bsh(g,[['e',29.5,19,9,7.4],['r',21.5,22,16,4.4]],bk);
+    g.poly([[21.5,15.4],[29.5,17],[37.5,15.4],[37.5,17],[29.5,18.6],[21.5,17]],'c');g.poly([[22.5,14.4],[27.5,15.6],[27.5,16.2],[22.5,15.2]],'d');g.poly([[36.5,14.4],[31.5,15.6],[31.5,16.2],[36.5,15.2]],'d');
+    g.poly([[23.5,17.6],[27.5,18.6],[27.5,20.6],[23.5,20]],'K');g.poly([[35.5,17.6],[31.5,18.6],[31.5,20.6],[35.5,20]],'K');
+    g.poly([[24.2,18.4],[27,19.1],[27,20.2],[24.2,19.6]],'x');g.poly([[34.8,18.4],[32,19.1],[32,20.2],[34.8,19.6]],'x');g.s(25,19,'y');g.s(33.5,19,'y');
+    g.poly([[24.5,22.6],[34.5,22.6],[35.5,24],[34,26.6],[25,26.6],[23.5,24]],'K');
+    for(let x=24.8;x<34;x+=1.6)g.poly([[x,22.6],[x+1.3,22.6],[x+.65,24.6]],'i');for(let x=25.6;x<33.6;x+=1.6)g.poly([[x,26.6],[x+1.3,26.6],[x+.65,24.9]],'j');
+    g.path([[26.5,27],[24.5,32]],'g',1);g.path([[32.5,27],[34.5,33]],'g',1);
+    // the bramble crown, roses at the tips
+    [[[23.5,12],[17.5,8],[12.5+sw,3.5]],[[26.5,11],[22.5,6],[20.5+sw,2.5]],[[29.5,10],[29.5,5],[30.5+sw,2.2]],[[32.5,11],[37.5,6],[39.5-sw,2.5]],[[35.5,12],[42.5,8],[46.5-sw,4]],[[20.5,13],[13.5,12],[7.5+sw,8]]].forEach(P=>{
+      bsh(g,[['t',P,2.2,.9]],bk);const e=P[2];g.ell(e[0],e[1],2,1.8,'r');g.ell(e[0]-.3,e[1]-.3,.9,.8,'q');g.s(e[0],e[1],'y');});
+    bsh(g,[['e',29.5,11,8,2.4]],lf);
+    [[16.5,7],[23.5,5],[36.5,5],[43.5,9],[11.5,11],[26,8.5],[34,8.5]].forEach(p=>bsh(g,[['k',p[0],p[1],p[0]+(p[0]<30?-1.2:1.2),p[1]-1.6,1.6]],th));
+    return {pal:Object.assign({},bT4(bk,'#6a4a2c'),bT4(lf,'#5f9440'),bT4(th,'#d8c698'),{x:'#ffb22e',y:'#fff0b0',W:'#ffffff',r:'#e8506e',q:'#ff9ab0',g:'#7fae4e',D:'#160d08',K:'#0c0604'}),flat:'xyWrqKg',rim:'#1a0e08'};};
+  // the Drake keeps its drawing; finer detail is laid over it
+  window.__dr2=function(g,f){const o=MART.drake(g,f),hy=3,X=x=>Math.round((28+(x-28)*.86)*10)/10;
+    for(let x=37;x<=50;x+=2){g.poly([[X(x),10.6+hy],[X(x)+1.1,10.6+hy],[X(x)+.55,12.6+hy]],'W');}                 // a full row of fangs
+    for(let x=38.5;x<=48;x+=2.4){const yy=13.2+hy+(x-38.5)*.26;g.poly([[X(x),yy+1.2],[X(x)+1.1,yy+1.2],[X(x)+.55,yy-.6]],'W');}
+    g.ell(X(36.2),6.2+hy,1.9,1.5,'x');g.ell(X(36.6),6.3+hy,.7,1.3,'K');g.s(X(35.4),5.6+hy,'y');                    // the eye: a slit pupil
+    g.line(X(32),3.6+hy,X(39),3.4+hy,'d');g.s(X(51.5),7.6+hy,'K');g.s(X(52),7.9+hy,'K');                            // brow ridge, nostril
+    [[4,41,2.5,35],[5.5,40,6.5,36.5],[6,41,5.5,32.5],[7,41.5,9,38]].forEach(q=>g.line(q[0],q[1],q[2],q[3],'g'));   // rays in the tail fin
+    [[9,50.5],[13,54],[19,55.5],[25,54.8],[31,52.6],[36,49.5],[40,44.5],[42,39],[40.5,33],[36.5,28.5],[31,25]].forEach((p,i)=>{g.s(p[0],p[1],'a');g.s(p[0]+.5,p[1]+.5,'d');});   // highlights on the scale rows
+    return o;};
 })()`;
 (async()=>{const H=await open({w:900,h:600});
  const r=await H.ev((GAME)=>{const A=__A;A.TW.get(GAME);const P=HTMLCanvasElement.prototype,dw=Object.getOwnPropertyDescriptor(P,'width').get,dh=Object.getOwnPropertyDescriptor(P,'height').get;
   const raw=c=>{const w=dw.call(c),h=dh.call(c),d=document.createElement('canvas');d.width=w;d.height=h;const x=d.getContext('2d');(x._hdDI||x.drawImage).call(x,c,0,0);return {w,h,url:d.toDataURL()};};
   const out={};try{out.ckA=raw(window.__hi('cinderking'));}catch(e){out.errA=String(e.stack||e).slice(0,300);}try{out.ckB=raw(window.__hi('cinderking',window.__ck2));}catch(e){out.errB=String(e.stack||e).slice(0,400);}
+  try{out.twB=raw(window.__hi('thornwarden',window.__tw2));}catch(e){out.errT=String(e.stack||e).slice(0,400);}try{out.drB=raw(window.__hi('drake',window.__dr2));}catch(e){out.errD=String(e.stack||e).slice(0,400);}
   for(const a of ['drake','thornwarden','stormling','ashwraith','frostwolf']){try{out['A_'+a]=raw(window.__hi(a));}catch(e){out['err_'+a]=String(e).slice(0,200);}}
   return out;},GAME);
  for(const k in r){if(r[k].url)fs.writeFileSync(__dirname+'/'+k+'.png',Buffer.from(r[k].url.split(',')[1],'base64'));console.log(k,r[k].w?r[k].w+'x'+r[k].h:r[k]);}
