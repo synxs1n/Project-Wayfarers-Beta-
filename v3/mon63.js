@@ -28,11 +28,11 @@ class PGS extends PG{
     for(let i=0;i<=n;i++){const x=(x0+(x1-x0)*i/n+.5+ox)*S,y=(y0+(y1-y0)*i/n+.5+oy)*S;for(let Y=Math.floor(y-r);Y<=Math.ceil(y+r);Y++)for(let X=Math.floor(x-r);X<=Math.ceil(x+r);X++){const dx=X+.5-x,dy=Y+.5-y;if(dx*dx+dy*dy<=r*r)this.raw(X,Y,k);}}return this;}
 }
 // bsh (art3.js) on a fine grid: the same light rule (how deep a pixel sits along the diagonal of its own shape), run lengths in one pass each way
-{const bsh0=bsh;bsh=function(g,ops,K,o){if(!(g instanceof PGS))return bsh0.apply(this,arguments);o=o||{};const S=g.S,t=new PGS(g.w,g.h,g.ox,g.oy,S),cap=(o.cap||12)*S,bias=o.bias||0;ops.forEach(p=>bop(t,p));
-  const A=t.A,W=t.W,H=t.H,N=W*H,U=new Uint16Array(N),D=new Uint16Array(N),GA=g.A;
+{const bsh0=bsh;bsh=function(g,ops,K,o){if(!(g instanceof PGS))return bsh0.apply(this,arguments);o=o||{};const S=g.S,t=new PGS(g.w,g.h,0,0,S)/* as bsh: the shape is drawn unshifted (what falls left of or above the art's own origin is cut, as it always was) and copied to the grid's origin */,cap=(o.cap||12)*S,bias=o.bias||0;ops.forEach(p=>bop(t,p));
+  const A=t.A,W=t.W,H=t.H,N=W*H,U=new Uint16Array(N),D=new Uint16Array(N),OX=Math.round(g.ox*S),OY=Math.round(g.oy*S);
   for(let y=1;y<H;y++)for(let x=1;x<W;x++){const i=y*W+x;if(A[i]&&A[i-W-1]){const v=U[i-W-1]+1;U[i]=v<cap?v:cap;}}
   for(let y=H-2;y>=0;y--)for(let x=W-2;x>=0;x--){const i=y*W+x;if(A[i]&&A[i+W+1]){const v=D[i+W+1]+1;D[i]=v<cap?v:cap;}}
-  for(let i=0;i<N;i++){if(!A[i])continue;const s=(U[i]+.5)/(U[i]+D[i]+1)+bias;GA[i]=s<.2?K[0]:s<.6?K[1]:s<.84?K[2]:K[3];}return g;};}
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){const i=y*W+x;if(!A[i])continue;const s=(U[i]+.5)/(U[i]+D[i]+1)+bias;g.raw(x+OX,y+OY,s<.2?K[0]:s<.6?K[1]:s<.84?K[2]:K[3]);}return g;};}
 // the glow, as wide in art pixels as it always was
 function m63Glow(c,W,H,col,R){const x=c.getContext('2d'),im=x.getImageData(0,0,W,H),d=im.data,N=W*H,D=new Uint8Array(N);R=Math.max(3,Math.min(40,Math.round(R)));
   for(let i=0;i<N;i++)D[i]=d[i*4+3]>=200?0:255;
@@ -50,7 +50,8 @@ function m63Battle(art,f){if(typeof fs11Spec!=='function'||typeof PG==='undefine
   const tex=t0?function(v,x,y,c,m,u,dd,l,r,t){return t0(v,(x/q)|0,(y/q)|0,c,m,(u/q)|0,(dd/q)|0,(l/q)|0,(r/q)|0,t);}:null;
   const src=paintHD({w:g.W,h:g.H,a:g.A,ox:0,oy:0},d.pal,{flat:d.o.flat||'',rim:d.o.rim,tex,k1:1});
   if(d.o.glow)m63Glow(src,g.W,g.H,hx(d.o.glow),M63.glow*apx);
-  const s=apx/K;o=hdCv(sp.W*s,sp.H*s,K);const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;(x._hdDI||x.drawImage).call(x,src,0,0);x.setTransform(K,0,0,K,0,0);
+  const s=apx/K;o=hdCv(sp.W*s,sp.H*s,K);const x=o.getContext('2d');x.setTransform(1,0,0,1,0,0);x.imageSmoothingEnabled=false;let drop=0;if(!sp.fly){try{const dd=src.getContext('2d').getImageData(0,g.H-apx,g.W,apx).data;out:for(let r=apx-1;r>=0;r--){for(let i=0;i<g.W;i++)if(dd[(r*g.W+i)*4+3]>=100)break out;drop++;}}catch(e){drop=0;}}/* a round foot on the fine grid can end a little above the last art row: stand it on the line (under one art pixel) */
+  (x._hdDI||x.drawImage).call(x,src,0,drop);x.setTransform(K,0,0,K,0,0);
   o._s11=sp;o._s11s=s;o._m63=apx;try{if(!(f&&(f.t==='atk'||f.t==='hit'||f.i))&&bigArtOn(art))BART.set(o,art);}catch(e){}
   if(M63.cache.size>240)M63.cache.clear();M63.cache.set(key,o);M63.n++;return o;}
 {const mc0=monCanvas;monCanvas=function(art,f){if(M63.on&&typeof FS11!=='undefined'&&FS11.on){try{const o=m63Battle(art,f);if(o)return o;}catch(e){M63.err=String(e&&e.message||e);}}return mc0.apply(this,arguments);};}
