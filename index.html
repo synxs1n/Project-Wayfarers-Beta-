@@ -2304,7 +2304,7 @@ html:not(.flat) .battle.b3 .bline .b4mo .b4bar{box-shadow:inset 0 0 0 1px #000,0
 <div id="modal"></div>
 <div id="toast" role="status"></div>
 <script>
-(function(){const APP_VER="0.22.63";const APP_BUILD="4e90d0800cf8";
+(function(){const APP_VER="0.22.64";const APP_BUILD="21c3eb639263";
 
 // =================== LIVE UPDATES FOR THE ANDROID APP (v0.4.6, build IDs in v0.5.1) ===================
 // Runs before the game, in its own script. Only inside the native app (the website and the Windows app already load the live site).
@@ -3121,7 +3121,7 @@ const HOOK=(function(){
 // Set to null to run without accounts. See ACCOUNTS.md.
 const FB_CFG={apiKey:"AIzaSyA41aU64SiHLm8hFGxJSERgnNR0yN-9ESM",authDomain:"wayfarers-437c2.firebaseapp.com",projectId:"wayfarers-437c2",storageBucket:"wayfarers-437c2.firebasestorage.app",messagingSenderId:"481988138726",appId:"1:481988138726:web:c153378e471ccbd43d8d27"};
 
-const APP_VER="0.22.63";const APP_BUILD="4e90d0800cf8";
+const APP_VER="0.22.64";const APP_BUILD="21c3eb639263";
 
 // ===== data.js (base): GAME_VERSION, elements, the type chart, reactions, statuses, attributes and class growth =====
 // =================== VERSION ===================
@@ -3129,6 +3129,7 @@ const APP_VER="0.22.63";const APP_BUILD="4e90d0800cf8";
 // Save keys (aurelis-wayfarers-v3, its slots, aurelis-meta-v1) and db schemas are separate and never follow this.
 const GAME_VERSION=typeof APP_VER!=='undefined'?'Beta v'+APP_VER:'Beta v0.4.5';
 const CHANGELOG=[
+ ['Beta v0.22.64',['Bosses are their proper size again. Since 0.22.60 a boss could be measured while the battle screen was still being set up, when the stage was briefly short, and it then stayed at that small size for the whole fight (Cinderking Varroth stood at two thirds of his height). Any tall enemy could be caught the same way. Every enemy is now measured against the finished stage.','Checked in a sweep of all 43 Scourges, Calamities and minibosses and 146 ordinary enemies: all are drawn by the new sharper painter at the size the stage asks for, with no errors.']],
  ['Beta v0.22.63',['Enemies and bosses in battle are drawn at your screen\'s own detail. Each one used to be drawn small, doubled, and then stretched to fit the stage. Now the same drawing is made at the size it is shown, so curves are round, lines are fine, and nothing is stretched. This covers every enemy, elite, guardian, Scourge and Calamity, the Riftkeeper and the Echoes. Very small phone screens keep the old drawing: there is no room for more detail there.','Cinderking Varroth, the Thornback Warden and the Maelstrom Drake are reworked: the same designs with a stronger stance, real hands instead of round fists (Varroth clenches one fist and grips his maul with the other; the Warden has an open clawed hand and a knotted club), heavier brows and proper teeth, and more small detail. The other bosses and the guardians follow in later updates.','Not changed yet: the pictures of enemies outside battle (Bestiary, cards, the map), and the wayfarers.']],
  ['Beta v0.22.62',['Battle on tablets and computers: the party and foe cards beside the stage no longer squeeze to fit. With six wayfarers and a few foes every card was squashed and the last foe\'s weaknesses fell out of its card. The cards keep their size now and the column scrolls, with a fade at the foot when there is more below.','Foes are at the top of the column, then the Vanguard, then the Rearguard. A foe\'s weaknesses sit inside its card and a long name takes two lines.','Tap a group\'s heading (Foes, Vanguard, Rearguard) to fold it to slim rows and back. The Rearguard starts folded; the game remembers your choice.','Settings > Battle panel: Side bar (the cards beside the stage) or Popup (the stage takes the full width and the Party & foes button opens the cards, as on a phone).']],
  ['Beta v0.22.61',['The same fix as the battle sprites, for the rest of the game: pictures are drawn at a whole number of screen pixels instead of being stretched by the page.','World view: on windows around 1280x720 and 1366x768 the towns, fields and realms were drawn at a third of the screen\'s detail and stretched three times. They are drawn at the screen\'s own pixels now, so the wayfarer walking and signs are sharp.','Battle backdrop: the stage behind the units matches the screen exactly (it was stretched 1.15 times at 1920x1080, 1.5 on phones, 1.8 on tablets).','Portraits in the battle cards and menus, and Codex pictures: drawn at an exact factor where one fits the slot, and resampled smoothly where a picture has to shrink (they used to lose rows and columns of pixels).','The minimap and the title scene are drawn at the screen\'s own pixels too.']],
@@ -39794,6 +39795,12 @@ function m63Battle(art,f){if(typeof fs11Spec!=='function'||typeof PG==='undefine
   o._s11=sp;o._s11s=s;o._m63=apx;try{if(!(f&&(f.t==='atk'||f.t==='hit'||f.i))&&bigArtOn(art))BART.set(o,art);}catch(e){}
   if(M63.cache.size>240)M63.cache.clear();M63.cache.set(key,o);M63.n++;return o;}
 {const mc0=monCanvas;monCanvas=function(art,f){if(M63.on&&typeof FS11!=='undefined'&&FS11.on){try{const o=m63Battle(art,f);if(o)return o;}catch(e){M63.err=String(e&&e.message||e);}}return mc0.apply(this,arguments);};}
+// A foe's stage canvas is kept by spriteOf (imgOf 'bm:...') from the first time it is asked for. Since 0.22.60 the size rule looks at the
+// stage's height (a tall boss must not poke above it), and the first ask can come while the battle is still being laid out and the stage is
+// short: the boss was sized for that and stayed small for the whole fight (the owner: Varroth "looks way too small in battle"), while its
+// second idle frame, asked for later, had the right size. So when the stage's height or the layer's density changes, the kept foe canvases go.
+HOOK.before('battleFrame','mon63','foe canvases follow the stage height',function(){try{const cvb=document.getElementById('bcv'),k=(typeof BL!=='undefined'&&BL?BL.H:0)+'|'+(cvb&&cvb._ss||0);
+  if(M63.hk!==k){M63.hk=k;Object.keys(IMG).forEach(q=>{if(q.indexOf('bm:')===0)delete IMG[q];});M63.flush=(M63.flush||0)+1;}}catch(e){M63.err=String(e&&e.message||e);}});
 // ---------- reworked drawings ----------
 M63.old.drake=MART.drake;
 MART.cinderking=function(g,f){const F=mfr(f),B=F.b?1:0,sl='abcd',fe='efgh';
