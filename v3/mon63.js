@@ -55,6 +55,12 @@ function m63Battle(art,f){if(typeof fs11Spec!=='function'||typeof PG==='undefine
   o._s11=sp;o._s11s=s;o._m63=apx;try{if(!(f&&(f.t==='atk'||f.t==='hit'||f.i))&&bigArtOn(art))BART.set(o,art);}catch(e){}
   if(M63.cache.size>240)M63.cache.clear();M63.cache.set(key,o);M63.n++;return o;}
 {const mc0=monCanvas;monCanvas=function(art,f){if(M63.on&&typeof FS11!=='undefined'&&FS11.on){try{const o=m63Battle(art,f);if(o)return o;}catch(e){M63.err=String(e&&e.message||e);}}return mc0.apply(this,arguments);};}
+// A foe's stage canvas is kept by spriteOf (imgOf 'bm:...') from the first time it is asked for. Since 0.22.60 the size rule looks at the
+// stage's height (a tall boss must not poke above it), and the first ask can come while the battle is still being laid out and the stage is
+// short: the boss was sized for that and stayed small for the whole fight (the owner: Varroth "looks way too small in battle"), while its
+// second idle frame, asked for later, had the right size. So when the stage's height or the layer's density changes, the kept foe canvases go.
+HOOK.before('battleFrame','mon63','foe canvases follow the stage height',function(){try{const cvb=document.getElementById('bcv'),k=(typeof BL!=='undefined'&&BL?BL.H:0)+'|'+(cvb&&cvb._ss||0);
+  if(M63.hk!==k){M63.hk=k;Object.keys(IMG).forEach(q=>{if(q.indexOf('bm:')===0)delete IMG[q];});M63.flush=(M63.flush||0)+1;}}catch(e){M63.err=String(e&&e.message||e);}});
 // ---------- reworked drawings ----------
 M63.old.drake=MART.drake;
 MART.cinderking=function(g,f){const F=mfr(f),B=F.b?1:0,sl='abcd',fe='efgh';
